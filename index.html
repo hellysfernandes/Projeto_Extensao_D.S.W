@@ -40,7 +40,14 @@
     <section class="faixa imersao">
       <div class="wrap">
         <p class="selo">Inscrições abertas</p>
-        <h2>ESMIV Imersão: 8 a 10 de janeiro de 2027</h2>
+        <h2>ESMIV Imersão: <time id="data-inicio-edicao" datetime="2027-01-08">8 a 10 de janeiro de 2027</time></h2>
+        <div class="contador" id="contador" role="timer" aria-label="Tempo restante para o início da edição"
+          aria-live="off">
+          <div><span id="contador-dias">00</span><span>Dias</span></div>
+          <div><span id="contador-horas">00</span><span>Horas</span></div>
+          <div><span id="contador-minutos">00</span><span>Minutos</span></div>
+          <div><span id="contador-segundos">00</span><span>Segundos</span></div>
+        </div>
         <p>Não será apenas uma imersão. Será um chamado! Três dias de aprendizado, oração, comunhão e experiências
           missionárias em Paraipaba-CE. R$ 75,00 com kit, alimentação, alojamento e translado.</p>
         <a class="btn" href="https://form.jotform.com/esmivbr/imersao" target="_blank" rel="noopener">Inscreva-se
@@ -115,6 +122,7 @@
       </p>
     </div>
   </footer>
+  <script src="js/contador.js"></script>
 </body>
 
 </html>
