@@ -40,13 +40,20 @@
         <p class="selo">Próxima edição · Inscrições abertas</p>
         <h2>ESMIV Imersão Missionária</h2>
         <p class="chamada">Não será apenas uma imersão. Será um chamado!</p>
+        <div class="contador" id="contador" role="timer" aria-label="Tempo restante para o início da edição"
+          aria-live="off">
+          <div><span id="contador-dias">00</span><span>Dias</span></div>
+          <div><span id="contador-horas">00</span><span>Horas</span></div>
+          <div><span id="contador-minutos">00</span><span>Minutos</span></div>
+          <div><span id="contador-segundos">00</span><span>Segundos</span></div>
+        </div>
         <p>De 8 a 10 de janeiro de 2027, Paraipaba será palco de dias que podem marcar uma geração. Serão dias de
           aprendizado, oração, comunhão e, acima de tudo, de despertamento para cumprir o IDE de Jesus.</p>
         <p>Não é sobre apenas conhecer missões, é sobre viver missões. Não é sobre assistir ao que Deus está fazendo, é
           sobre se tornar parte daquilo que Ele quer fazer!</p>
         <dl class="dados">
           <dt>Data</dt>
-          <dd>8, 9 e 10 de janeiro de 2027</dd>
+          <dd><time id="data-inicio-edicao" datetime="2027-01-08">8, 9 e 10 de janeiro de 2027</time></dd>
           <dt>Local</dt>
           <dd>Paraipaba-CE</dd>
           <dt>Duração</dt>
@@ -87,6 +94,7 @@
       </p>
     </div>
   </footer>
+  <script src="js/contador.js"></script>
 </body>
 
 </html>
