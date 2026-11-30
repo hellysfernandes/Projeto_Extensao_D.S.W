@@ -1,0 +1,46 @@
+/* Erros de validação do formulário de contato */
+.erro {
+  margin: 0.35rem 0 0;
+  color: #ff8a80;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.erro:empty {
+  display: none;
+}
+
+/* A mensagem em texto já indica o erro; a borda é só reforço. */
+input.campo-erro,
+textarea.campo-erro {
+  border-color: #ff8a80;
+}
+
+.btn[type="submit"] {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+/* Área de toque confortável no celular */
+@media (max-width: 600px) {
+  form input,
+  form select,
+  form textarea,
+  form .btn {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  form .btn {
+    width: 100%;
+  }
+}
+
+/* Foco: em vez do anel externo global, a própria borda do campo fica amarela */
+form input:focus-visible,
+form select:focus-visible,
+form textarea:focus-visible {
+  outline: none;
+  border-color: var(--sol);
+}
