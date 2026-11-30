@@ -40,12 +40,13 @@
     <section class="faixa" id="inscricao">
       <div class="wrap">
         <h2>Fale com a gente</h2>
-        <form action="#" method="post">
+        <form id="form-contato" action="#" method="post" novalidate>
           <div><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" required
-              autocomplete="name"></div>
+              autocomplete="name"><p class="erro" id="erro-nome"></p></div>
           <div><label for="email">E-mail</label><input id="email" name="email" type="email" required
-              autocomplete="email"></div>
-          <div><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+              autocomplete="email"><p class="erro" id="erro-email"></p></div>
+          <div><label for="tel">WhatsApp (opcional)</label><input id="tel" name="tel" type="tel" autocomplete="tel"
+              inputmode="tel" placeholder="(88) 99999-9999"><p class="erro" id="erro-tel"></p></div>
           <div><label for="assunto">Assunto</label>
             <select id="assunto" name="assunto">
               <option>Quero me inscrever</option>
@@ -54,7 +55,7 @@
               <option>Outro assunto</option>
             </select>
           </div>
-          <div><label for="msg">Mensagem</label><textarea id="msg" name="msg" rows="5"></textarea></div>
+          <div><label for="msg">Mensagem</label><textarea id="msg" name="msg" rows="5" required></textarea><p class="erro" id="erro-msg"></p></div>
           <button class="btn" type="submit">Enviar mensagem</button>
         </form>
       </div>
