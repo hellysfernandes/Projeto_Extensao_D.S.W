@@ -14,7 +14,7 @@
 </head>
 
 <body>
-  
+
   <header class="topo">
     <div class="wrap">
       <a class="marca" href="index.html"><img src="img/logo.png" alt="ESMIV - Escola Missionária para Vocacionados"
@@ -90,6 +90,27 @@
     <section>
       <div class="wrap">
         <h2>Edições anteriores</h2>
+
+        <div class="filtros-edicoes">
+          <div class="filtro">
+            <label for="filtro-ano">Filtrar por ano:</label>
+            <select id="filtro-ano">
+              <option value="todos">Todos os anos</option>
+            </select>
+          </div>
+
+          <div class="filtro">
+            <label for="filtro-cidade">Filtrar por cidade:</label>
+            <select id="filtro-cidade">
+              <option value="todas">Todas as cidades</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="mensagem-sem-resultados" role="status" hidden>
+          Nenhuma edição encontrada.
+        </p>
+
         <div id="lista-edicoes"></div>
       </div>
     </section>
