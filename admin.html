@@ -10,9 +10,95 @@
 </head>
 
 <body>
-  <main>
-    <h1>Inscrições</h1>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="index.html">
+        <img src="img/logo.png" alt="ESMIV - Escola Missionária para Vocacionados" height="76">
+      </a>
+      <nav aria-label="Navegação da administração">
+        <ul>
+          <li><a href="index.html">Voltar ao site</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section>
+      <div class="wrap">
+        <h1>Inscrições</h1>
+        <div class="admin-controles">
+          <form class="admin-busca" id="admin-form-busca" role="search">
+            <label for="admin-busca">Buscar por nome ou cidade</label>
+            <div>
+              <input id="admin-busca" name="busca" type="search">
+              <button class="btn" type="submit">Buscar</button>
+            </div>
+          </form>
+          <p class="admin-total">Total: <strong id="admin-total">0</strong></p>
+        </div>
+
+        <section class="admin-dashboard" aria-labelledby="admin-dashboard-titulo">
+          <h2 id="admin-dashboard-titulo">Distribuição das inscrições</h2>
+          <div class="admin-graficos">
+            <article class="admin-grafico">
+              <h3>Forma de pagamento</h3>
+              <div class="admin-grafico-conteudo" id="admin-grafico-pagamento"></div>
+            </article>
+            <article class="admin-grafico">
+              <h3>Gênero</h3>
+              <div class="admin-grafico-conteudo" id="admin-grafico-genero"></div>
+            </article>
+            <article class="admin-grafico">
+              <h3>Estado civil</h3>
+              <div class="admin-grafico-conteudo" id="admin-grafico-estado-civil"></div>
+            </article>
+            <article class="admin-grafico">
+              <h3>Participou antes</h3>
+              <div class="admin-grafico-conteudo" id="admin-grafico-participou-antes"></div>
+            </article>
+          </div>
+        </section>
+
+        <p id="admin-mensagem" role="status" aria-live="polite"></p>
+        <p class="aviso" id="admin-erro" role="alert" hidden></p>
+
+        <div class="admin-tabela-wrap" tabindex="0" aria-label="Tabela de inscrições">
+          <table class="admin-tabela">
+            <caption>Inscrições cadastradas</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">Cidade</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Data</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-corpo-tabela"></tbody>
+          </table>
+        </div>
+
+        <dialog id="admin-dialogo" aria-labelledby="admin-titulo-detalhes">
+          <h2 id="admin-titulo-detalhes">Detalhes</h2>
+          <dl id="admin-detalhes"></dl>
+          <button class="btn sec" id="admin-fechar-detalhes" type="button">Fechar</button>
+        </dialog>
+      </div>
+    </section>
   </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <p><strong>ESMIV - Escola Missionária para Vocacionados</strong><br>Refletindo Cristo em nossa geração</p>
+      <p>E-mail: <a href="mailto:esmiv.oficial@gmail.com">esmiv.oficial@gmail.com</a> |
+        <a href="https://instagram.com/esmiv_oficial">Instagram</a>
+      </p>
+    </div>
+  </footer>
+
   <script src="js/dados.js" defer></script>
   <script src="js/admin.js" defer></script>
 </body>
