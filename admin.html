@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/admin.css">
 </head>
 
-<body>
+<body class="admin-pagina">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo">
@@ -53,7 +53,7 @@
             </div>
           </section>
 
-          <section aria-labelledby="admin-inscricoes-titulo">
+          <section class="admin-inscricoes" aria-labelledby="admin-inscricoes-titulo">
             <h2 id="admin-inscricoes-titulo">Inscrições</h2>
             <div class="admin-controles">
               <form class="admin-busca" id="admin-form-busca" role="search">
@@ -64,6 +64,30 @@
                 </div>
               </form>
               <p class="admin-total">Total: <strong id="admin-total">0</strong></p>
+            </div>
+
+            <p id="admin-mensagem" role="status" aria-live="polite"></p>
+            <p class="aviso" id="admin-erro" role="alert" hidden></p>
+
+            <p class="admin-tabela-ajuda" id="admin-tabela-ajuda">
+              Em telas menores, deslize a tabela para ver todas as colunas.
+            </p>
+            <div class="admin-tabela-wrap" tabindex="0" aria-label="Tabela de inscrições"
+              aria-describedby="admin-tabela-ajuda">
+              <table class="admin-tabela">
+                <caption>Inscrições cadastradas</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Cidade</th>
+                    <th scope="col">E-mail</th>
+                    <th scope="col">CPF</th>
+                    <th scope="col">Data</th>
+                    <th scope="col">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-corpo-tabela"></tbody>
+              </table>
             </div>
 
             <section class="admin-dashboard" aria-labelledby="admin-dashboard-titulo">
@@ -87,31 +111,25 @@
                 </article>
               </div>
             </section>
-
-            <p id="admin-mensagem" role="status" aria-live="polite"></p>
-            <p class="aviso" id="admin-erro" role="alert" hidden></p>
-
-            <div class="admin-tabela-wrap" tabindex="0" aria-label="Tabela de inscrições">
-              <table class="admin-tabela">
-                <caption>Inscrições cadastradas</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Nome</th>
-                    <th scope="col">Cidade</th>
-                    <th scope="col">E-mail</th>
-                    <th scope="col">Data</th>
-                    <th scope="col">Ações</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-corpo-tabela"></tbody>
-              </table>
-            </div>
           </section>
 
           <dialog id="admin-dialogo" aria-labelledby="admin-titulo-detalhes">
-            <h2 id="admin-titulo-detalhes">Detalhes</h2>
-            <dl id="admin-detalhes"></dl>
-            <button class="btn sec" id="admin-fechar-detalhes" type="button">Fechar</button>
+            <header class="admin-detalhes-cabecalho">
+              <div class="admin-detalhes-cabecalho-titulo">
+                <h2 id="admin-titulo-detalhes">Detalhes da inscrição</h2>
+                <button class="admin-fechar-detalhes" id="admin-fechar-detalhes" type="button"
+                  aria-label="Fechar detalhes" title="Fechar detalhes">&times;</button>
+              </div>
+              <dl class="admin-detalhes-resumo" id="admin-detalhes-resumo"></dl>
+            </header>
+            <nav class="admin-detalhes-navegacao" aria-label="Navegar pelas inscrições">
+              <button class="btn sec" id="admin-detalhes-anterior" type="button">Anterior</button>
+              <p id="admin-detalhes-posicao" role="status" aria-live="polite"></p>
+              <button class="btn sec" id="admin-detalhes-proxima" type="button">Próxima</button>
+            </nav>
+            <div class="admin-detalhes-conteudo" id="admin-detalhes-conteudo">
+              <div id="admin-detalhes"></div>
+            </div>
           </dialog>
         </div>
       </div>
