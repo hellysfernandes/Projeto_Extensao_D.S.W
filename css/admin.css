@@ -1,9 +1,265 @@
+body.admin-login-mode {
+  min-height: 100vh;
+  color: var(--texto);
+  background: var(--papel);
+}
+
+body.admin-login-mode .topo,
+body.admin-login-mode .rodape {
+  display: none;
+}
+
+body.admin-login-mode #conteudo {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+body.admin-login-mode #conteudo > section {
+  width: 100%;
+  padding: 0;
+}
+
+body.admin-login-mode #conteudo > section > .wrap {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+#admin-login {
+  width: min(100%, 1020px);
+  max-width: none;
+  margin: 0 auto;
+}
+
+.admin-login-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  min-height: 570px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+.admin-login-formulario {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 4vw, 4rem);
+  background: var(--papel);
+}
+
+.admin-login-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-login-marca img {
+  display: block;
+  width: 96px;
+  height: auto;
+  filter: none;
+}
+
+.admin-login-intro {
+  margin: 3rem 0 1.5rem;
+}
+
+.admin-login-etiqueta {
+  margin: 0 0 0.65rem;
+  color: var(--sol);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.admin-login-intro h1 {
+  margin: 0 0 0.65rem;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  font-weight: 750;
+}
+
+.admin-login-intro > p:last-child {
+  margin: 0;
+  color: #cfcfcf;
+  font-size: 0.98rem;
+}
+
+#admin-login-erro,
+.auth-erro {
+  max-width: none;
+  margin: 0 0 1rem;
+  color: #fff;
+  background: #351c1c;
+  border: 1px solid #764040;
+  border-radius: 6px;
+}
+
+#admin-login-erro[hidden],
+.auth-erro[hidden],
+#admin-painel[hidden] {
+  display: none;
+}
+
+#auth-form-entrar[hidden],
+#auth-form-cadastro[hidden] {
+  display: none;
+}
+
+.admin-login-formulario form {
+  max-width: none;
+  gap: 1rem;
+}
+
+.auth-abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  padding: 0.25rem;
+  background: #141414;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+
+.auth-aba {
+  min-height: 40px;
+  color: #d7d7d7;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.auth-aba.ativa {
+  color: #000;
+  background: var(--sol);
+  border-color: var(--sol);
+  font-weight: 700;
+}
+
+.admin-login-formulario label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #e8e8e8;
+  font-size: 0.9rem;
+}
+
+.admin-login-formulario input {
+  min-height: 46px;
+  color: #fff;
+  background: #0a0a0a;
+  border: 1px solid #555;
+  border-radius: 6px;
+}
+
+.admin-login-formulario input:focus {
+  border-color: var(--sol);
+}
+
+.admin-login-formulario .btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  color: #000;
+  background: var(--sol);
+  border: 1px solid var(--sol);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.admin-login-formulario .btn:hover {
+  color: #000;
+  background: #fff;
+  border-color: #fff;
+}
+
+.admin-login-nota {
+  margin: 1.25rem 0 0;
+  color: #bdbdbd;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.admin-login-destaque {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  color: #e8e8e8;
+  background: var(--card);
+}
+
+.admin-login-destaque-texto h2 {
+  max-width: 18ch;
+  margin: 0 0 0.75rem;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  line-height: 1.25;
+}
+
+.admin-login-destaque-texto > p:last-child {
+  margin: 0;
+  color: #cfcfcf;
+}
+
+.admin-login-ilustracao {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  max-height: 220px;
+  margin: auto;
+  object-fit: contain;
+}
+
+.admin-login-destaque-rodape {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  color: #cfcfcf;
+  font-size: 0.8rem;
+  border-top: 1px solid var(--borda);
+}
+
+.admin-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-cabecalho h1 {
+  margin: 0;
+}
+
+.admin-cabecalho .btn.sec {
+  margin: 0;
+}
+
 .admin-controles {
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: 1rem;
   margin: 1.5rem 0;
+}
+
+.admin-contas {
+  margin: 1.5rem 0 2.5rem;
 }
 
 .admin-busca {
@@ -41,7 +297,7 @@
   margin: 2rem 0;
 }
 
-.admin-dashboard h2 {
+.admin-dashboard h3 {
   margin-bottom: 1rem;
 }
 
@@ -58,7 +314,7 @@
   border: 1px solid var(--borda);
 }
 
-.admin-grafico h3 {
+.admin-grafico h4 {
   margin: 0 0 1rem;
   color: var(--sol);
   font-size: 1.2rem;
@@ -192,6 +448,10 @@
 }
 
 @media (max-width: 600px) {
+  .admin-cabecalho {
+    align-items: flex-start;
+  }
+
   .admin-controles {
     align-items: stretch;
     flex-direction: column;
@@ -212,5 +472,32 @@
   #admin-detalhes > div {
     grid-template-columns: 1fr;
     gap: 0.2rem;
+  }
+}
+
+@media (max-width: 760px) {
+  body.admin-login-mode #conteudo {
+    padding: 1rem;
+  }
+
+  .admin-login-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .admin-login-formulario {
+    padding: clamp(1.5rem, 7vw, 2.5rem);
+  }
+
+  .admin-login-intro {
+    margin: 2rem 0 1.25rem;
+  }
+
+  .admin-login-nota {
+    text-align: left;
+  }
+
+  .admin-login-destaque {
+    display: none;
   }
 }

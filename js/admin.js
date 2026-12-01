@@ -6,6 +6,11 @@ const erro = document.getElementById("admin-erro");
 const corpoTabela = document.getElementById("admin-corpo-tabela");
 const dialogo = document.getElementById("admin-dialogo");
 const detalhes = document.getElementById("admin-detalhes");
+const painel = document.getElementById("admin-painel");
+const botaoSair = document.getElementById("admin-sair");
+const corpoTabelaUsuarios = document.getElementById("admin-corpo-usuarios");
+const mensagemUsuarios = document.getElementById("admin-usuarios-mensagem");
+const erroUsuarios = document.getElementById("admin-usuarios-erro");
 const coresGraficos = [
   "#e8b931",
   "#68a6a6",
@@ -76,6 +81,28 @@ function formatarData(valor) {
 function mostrarErro(texto) {
   erro.textContent = texto;
   erro.hidden = false;
+}
+
+function limparPainel() {
+  inscricoes = null;
+  campoBusca.value = "";
+  totalInscricoes.textContent = "0";
+  mensagem.textContent = "";
+  erro.textContent = "";
+  erro.hidden = true;
+  corpoTabela.replaceChildren();
+  detalhes.replaceChildren();
+  graficos.forEach(({ elemento }) => elemento.replaceChildren());
+  corpoTabelaUsuarios.replaceChildren();
+}
+
+function redirecionarParaLogin() {
+  limparPainel();
+  window.location.replace("/");
+}
+
+function mostrarPainel() {
+  painel.hidden = false;
 }
 
 function textoDoErro(falha) {
@@ -238,6 +265,15 @@ async function carregarInscricoes() {
   try {
     registros = await listarInscricoes();
   } catch (falha) {
+    if (falha.status === 401) {
+      redirecionarParaLogin();
+      return false;
+    }
+    if (falha.status === 403) {
+      window.location.replace("/index.html");
+      return false;
+    }
+
     inscricoes = null;
     totalInscricoes.textContent = "-";
     mensagem.textContent = "";
@@ -275,9 +311,92 @@ async function excluirInscricao(inscricao) {
 
     await carregarInscricoes();
   } catch (falha) {
+    if (falha.status === 401) {
+      redirecionarParaLogin();
+      return;
+    }
+    if (falha.status === 403) {
+      window.location.replace("/index.html");
+      return;
+    }
+
     mostrarErro(`Não foi possível excluir a inscrição. ${textoDoErro(falha)}`);
   }
 }
+
+async function carregarUsuarios() {
+  try {
+    const usuarios = await listarUsuarios();
+    corpoTabelaUsuarios.replaceChildren();
+    erroUsuarios.textContent = "";
+    erroUsuarios.hidden = true;
+
+    if (usuarios.length === 0) {
+      mensagemUsuarios.textContent = "Nenhuma conta de usuário cadastrada.";
+      return;
+    }
+
+    mensagemUsuarios.textContent = "";
+    usuarios.forEach((usuario) => {
+      const linha = document.createElement("tr");
+      const nome = document.createElement("td");
+      const email = document.createElement("td");
+      const data = document.createElement("td");
+      nome.textContent = mostrarValor(usuario.nome);
+      email.textContent = mostrarValor(usuario.email);
+      data.textContent = formatarData(usuario.criadoEm);
+      linha.append(nome, email, data);
+      corpoTabelaUsuarios.append(linha);
+    });
+  } catch (falha) {
+    if (falha.status === 401) {
+      redirecionarParaLogin();
+      return;
+    }
+    if (falha.status === 403) {
+      window.location.replace("/index.html");
+      return;
+    }
+
+    corpoTabelaUsuarios.replaceChildren();
+    mensagemUsuarios.textContent = "";
+    erroUsuarios.textContent = `Não foi possível carregar as contas. ${textoDoErro(falha)}`;
+    erroUsuarios.hidden = false;
+  }
+}
+
+async function iniciarAdmin() {
+  try {
+    const sessao = await obterSessao();
+    if (!sessao.autenticado) {
+      redirecionarParaLogin();
+      return;
+    }
+    if (sessao.papel !== "admin") {
+      window.location.replace("/index.html");
+      return;
+    }
+
+    mostrarPainel();
+    await Promise.all([carregarUsuarios(), carregarInscricoes()]);
+  } catch (falha) {
+    mostrarPainel();
+    mostrarErro(`Não foi possível verificar a sessão. ${textoDoErro(falha)}`);
+  }
+}
+
+botaoSair.addEventListener("click", async () => {
+  botaoSair.disabled = true;
+  try {
+    await logoutAdmin();
+    limparPainel();
+    window.location.replace("/");
+  } catch (falha) {
+    mostrarErro(`Não foi possível encerrar a sessão. ${textoDoErro(falha)}`);
+  } finally {
+    botaoSair.disabled = false;
+  }
+});
 
 formularioBusca.addEventListener("submit", (evento) => {
   evento.preventDefault();
@@ -288,4 +407,4 @@ campoBusca.addEventListener("input", () => {
 });
 document.getElementById("admin-fechar-detalhes").addEventListener("click", () => dialogo.close());
 
-carregarInscricoes();
+iniciarAdmin();

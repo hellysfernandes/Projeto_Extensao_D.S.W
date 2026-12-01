@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha conta | ESMIV</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo.png" type="image/png">
+</head>
+
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="/index.html" aria-label="ESMIV, página inicial">
+        <img src="img/logo.png" alt="Logo da ESMIV">
+      </a>
+      <nav aria-label="Navegação da conta">
+        <ul>
+          <li><a href="/index.html">Voltar ao site</a></li>
+          <li>
+            <a class="site-conta-indicador" href="/conta.html" aria-label="Conta conectada" title="Conta conectada">
+              <span aria-hidden="true"></span>
+            </a>
+          </li>
+          <li><a id="conta-sair" href="/">Sair</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="conta-pagina">
+    <section class="conta-secao">
+      <div class="wrap">
+        <div class="conta-cabecalho">
+          <p class="conta-etiqueta">Área do usuário</p>
+          <h1>Minha conta</h1>
+          <p>Atualize suas informações de acesso e mantenha seus dados em dia.</p>
+        </div>
+        <p id="conta-mensagem" class="conta-mensagem" role="status" aria-live="polite"></p>
+        <p id="conta-erro" class="conta-erro" role="alert" hidden></p>
+
+        <div id="conta-formularios" class="conta-formularios" hidden>
+          <form id="conta-dados-form">
+            <div class="conta-cartao-titulo">
+              <span class="conta-numero" aria-hidden="true">01</span>
+              <div>
+                <h2>Dados da conta</h2>
+                <p>Informações usadas no seu perfil e acesso.</p>
+              </div>
+            </div>
+            <div class="conta-campo">
+              <label for="conta-nome">Nome</label>
+              <input id="conta-nome" name="nome" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="conta-campo">
+              <label for="conta-email">E-mail</label>
+              <input id="conta-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              <p>Este e-mail também é usado para entrar na sua conta.</p>
+            </div>
+            <button class="btn" type="submit">Salvar dados</button>
+          </form>
+
+          <form id="conta-senha-form">
+            <div class="conta-cartao-titulo">
+              <span class="conta-numero" aria-hidden="true">02</span>
+              <div>
+                <h2>Alterar senha</h2>
+                <p>Escolha uma senha nova para proteger seu acesso.</p>
+              </div>
+            </div>
+            <div class="conta-campo">
+              <label for="conta-senha-atual">Senha atual</label>
+              <input id="conta-senha-atual" name="senhaAtual" type="password" autocomplete="off" required>
+            </div>
+            <div class="conta-campo">
+              <label for="conta-senha-nova">Nova senha</label>
+              <input id="conta-senha-nova" name="novaSenha" type="password" autocomplete="off" minlength="8"
+                maxlength="128" required>
+            </div>
+            <div class="conta-campo">
+              <label for="conta-senha-confirmacao">Confirme a nova senha</label>
+              <input id="conta-senha-confirmacao" name="confirmacao" type="password" autocomplete="off" minlength="8"
+                maxlength="128" required>
+            </div>
+            <p class="conta-dica-senha">Use pelo menos 8 caracteres. A senha não é exibida nem armazenada nesta página.</p>
+            <button class="btn" type="submit">Atualizar senha</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <p>ESMIV — Escola Missionária para Vocacionados</p>
+    </div>
+  </footer>
+
+  <script src="js/dados.js" defer></script>
+  <script src="js/conta.js" defer></script>
+</body>
+
+</html>
