@@ -1,74 +1,99 @@
-# ESMIV - Novo site
+# Site da ESMIV
 
-Projeto de extensão da disciplina Desenvolvimento de Software para Web (2026.2), UFC Campus Quixadá. Primeira etapa: diagnóstico comunitário, proposta de solução e protótipo em HTML e CSS.
+Projeto de extensão da disciplina Desenvolvimento de Software para Web (2026.2), da UFC, Campus Quixadá. Nosso grupo está desenvolvendo um site para apresentar a ESMIV e facilitar o acesso às informações sobre a escola.
 
 ## Equipe
 
 - Kauã Tavares da Silva (583039)
 - Hellys Fernandes Barbosa (605863)
 - Willyam de Sousa Almeida (580930)
-- Gabriel Holanda Cunha(604896)
+- Gabriel Holanda Cunha (604896)
 
 ## 1. Público beneficiado
 
-A ESMIV (Escola Missionária para Vocacionados) é uma escola de capacitação missionária ligada à IADVC, realizada nas férias escolares. Ela prepara jovens e adultos, a partir de 13 anos, para evangelismo, discipulado e caráter cristão, com um período teórico e um estágio prático em comunidades. A escola foi planejada em 2018 e fez a 1ª edição em Paraipaba-CE, em janeiro de 2019. Desde então passou por várias cidades do Ceará e por Luziânia-GO, com mais de 3.800 pessoas evangelizadas nas seis primeiras edições registradas.
+A ESMIV (Escola Missionária para Vocacionados) é ligada à IADVC e promove capacitação missionária durante as férias escolares. Recebe jovens e adultos a partir de 13 anos para um período de estudos e atividades práticas em comunidades. A primeira edição aconteceu em Paraipaba-CE, em janeiro de 2019. Nas seis primeiras edições registradas, mais de 3.800 pessoas foram evangelizadas.
 
-Lideranças:
+Lideranças da escola:
 - Presidente: Pr. Bráulio Medeiros, Pastor Presidente da IADVC
 - Diretor: Pb. Daniel Aguiar
 
-Contatos oficiais: esmiv.oficial@gmail.com, Instagram @esmiv_oficial.
-
-Site antigo: https://esmiv6.webnode.page/
+Contato oficial: esmiv.oficial@gmail.com e Instagram [@esmiv_oficial](https://instagram.com/esmiv_oficial).
+O site anterior está em https://esmiv6.webnode.page/.
 
 ## 2. Interação realizada
 
-- Data do contato: 04/11/2026
-- Com quem conversamos: Pb. Daniel Aguiar, diretor da escola
-- Formato: WhatsApp
-- Como chegamos até a demanda: nós estavamos procurando uma necessidade real que pudesse ser atendida por um site. Como o Daniel é colega nosso e a ESMIV precisava renovar a presença na web, entramos em contato com ele.
-- Necessidades relatadas: o site antigo está desatualizado, com logos antigas e textos desatualizados, e muitas informações que não batem mais com a realidade da escola. Por isso ele pediu um site novo, feito do zero. Ele quer um site próprio, visivelmente mais bonito e mais chamativo, mais informativo, que atraia novos alunos e desperte o interesse deles pela escola, de um jeito diferente das outras escolas.
-- Retorno sobre a proposta: Estramos em contato com e ele queria fazer um sistema para tudo isso, mas como está inviável no momento, pediu só um ladpage e um site basíco por enquanto.
+- **Data:** 04/11/2026
+- **Entrevistado:** Pb. Daniel Aguiar, diretor da escola
+- **Canal:** WhatsApp
+- **Contexto:** Nosso grupo buscava uma demanda real para o projeto. Como a ESMIV precisava atualizar sua presença na internet, conversamos com o diretor para entender a necessidade.
+- **Pedido:** O site anterior tinha informações e imagens desatualizadas. A proposta inicial era criar um sistema mais amplo, mas, por enquanto, o escopo combinado é um site institucional básico.
 
 ## 3. Problema identificado
 
-O site atual da ESMIV foi montado em um construtor de sites por blocos. Com o tempo ficou desatualizado: usa logos antigas, tem textos antigos e informações que já não correspondem à escola, além de vários pontos que ficaram pendentes e nunca foram completados. Isso afeta quem procura a escola (jovens e adultos interessados em participar), as igrejas parceiras e a própria direção, que não tem um site confiável para apresentar a ESMIV e atrair novos alunos.
-
-Contribuição esperada: um site próprio, novo, com visual mais bonito e chamativo, conteúdo atualizado e organizado, que apresente a escola, sua história e resultados, e desperte o interesse de quem visita em conhecer e participar das próximas edições.
+O site anterior foi feito em um construtor de páginas e acabou ficando desatualizado. Isso dificultava encontrar informações confiáveis sobre a escola, suas edições e formas de participar. Nosso site reúne esse conteúdo em páginas próprias, organizadas para quem quer conhecer a ESMIV ou saber mais sobre a próxima edição.
 
 ## 4. Escopo
 
-Objetivo: criar do zero um site próprio para a ESMIV, atual, informativo e atrativo, que ajude a divulgar a escola e conquistar novos alunos.
+Nosso objetivo é apresentar a escola, sua história e suas atividades, além de orientar quem deseja participar.
 
-Funcionalidades essenciais da primeira versão:
+Para a primeira versão, definimos estas funcionalidades:
 - Página inicial com apresentação da escola, como funciona, testemunhos e números
 - Página Sobre nós com visão, missão, valores, história, liderança e dados das edições
 - Página Edições com as informações da edição atual
-- Página de Contato com formulário e links para WhatsApp, e-mail e redes sociais
+- Página de Contato com formulário, e-mail e Instagram
 - Layout responsivo e cuidados iniciais de acessibilidade
 
-Limitações da primeira versão:
-- Nesta etapa o protótipo é estático (HTML e CSS), sem JavaScript e sem backend, então o formulário de contato ainda não envia mensagens.
-- O escopo ainda está no começo e vai crescer com o andamento do projeto e com o retorno da ESMIV.
-- Textos, números e dados das edições vieram do site antigo e serão revisados com a direção, já que muita coisa lá está desatualizada.
-- Fotos e logo atual ainda serão enviadas pela ESMIV.
+O que ainda falta nesta versão:
+- O formulário de contato valida os campos, mas ainda não envia mensagens.
+- Os botões de inscrição abrem o Jotform externo, que não está integrado ao painel. Ainda não implementamos os modais próprios de inscrição.
+- Textos e dados das edições precisam ser confirmados com a direção.
 
 ## 5. Estrutura de páginas e fluxo de navegação
 
 ```
+login.html  ->  index.html  ->  conta.html (usuário conectado)
+            ->  admin.html  (administrador)
 index.html  ->  sobre.html
             ->  edicoes.html
             ->  contato.html
 ```
 
-## 6. Estrutura do repositório
+## 6. Arquivos principais
 
 ```
+server.js
+login.html
+conta.html
+admin.html
 index.html
 sobre.html
 edicoes.html
 contato.html
-css/style.css
+.env.example
+css/
+js/
+img/
+data/ (arquivos locais ignorados pelo Git)
 docs/
 README.md
 ```
+
+## 7. Acesso e servidor local
+
+O servidor usa módulos nativos do Node.js, sem banco de dados ou dependências externas. Ele escuta em `127.0.0.1:3000`, acessível apenas na própria máquina. É necessário usar Node.js 20.12 ou mais recente.
+
+Na pasta do projeto, inicie o servidor:
+
+node server.js
+
+Abra `http://127.0.0.1:3000/`. A página inicial permite entrar ou criar uma conta. Usuários seguem para o site; a conta administrativa vai para `admin.html`.
+
+As contas comuns ficam em `data/usuarios.json`, e as inscrições recebidas pela API, em `data/inscricoes.json`. As senhas das contas comuns são armazenadas como hashes. A pasta `data/` é ignorada pelo Git porque pode conter dados pessoais. Usuários podem alterar nome, e-mail e senha pela página aberta no indicador de conta.
+
+## 8. Acesso administrativo
+
+Nesta cópia do projeto, o usuário e a senha do administrador já estão no arquivo `.env`. Não precisa configurar nada: inicie o servidor com `node server.js` e entre pela tela de acesso.
+
+As sessões duram 30 minutos e ficam salvas em `data/sessoes.json`, então continuam válidas se o servidor for reiniciado nesse período. Ao sair, a sessão é removida.
+
+Para ver o fluxo completo de acesso, conta, inscrições, painel administrativo e API, consulte [Funcionamento do sistema](docs/funcionamento-do-sistema.md).

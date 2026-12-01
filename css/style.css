@@ -130,10 +130,43 @@ nav a {
   border-radius: 4px;
 }
 
+nav a[hidden] {
+  display: none;
+}
+
 nav a:hover,
 nav a[aria-current="page"] {
   color: #000;
   background: var(--sol);
+}
+
+.site-conta-indicador {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+
+.site-conta-indicador span {
+  width: 12px;
+  height: 12px;
+  background: var(--sol);
+  border: 1px solid #fff;
+  border-radius: 50%;
+}
+
+nav a.site-conta-indicador:hover {
+  color: #fff;
+  background: transparent;
+  border-color: var(--sol);
+}
+
+.site-conta-indicador[hidden] {
+  display: none;
 }
 
 .hero {
@@ -249,6 +282,142 @@ form {
   display: grid;
   gap: 1rem;
   max-width: 560px;
+}
+
+.conta-formularios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.conta-formularios form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: none;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--card);
+  border: 1px solid #343434;
+  border-top: 3px solid var(--sol);
+  border-radius: 8px;
+}
+
+.conta-cabecalho {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.conta-cabecalho h1 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+}
+
+.conta-cabecalho > p:last-child {
+  margin: 0;
+  color: #bdbdbd;
+}
+
+.conta-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.8rem;
+  color: var(--sol);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.conta-etiqueta::before {
+  width: 8px;
+  height: 8px;
+  background: var(--sol);
+  border-radius: 50%;
+  content: "";
+}
+
+.conta-cartao-titulo {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.conta-numero {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: var(--sol);
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: #0f0f0f;
+  border: 1px solid #444;
+  border-radius: 4px;
+}
+
+.conta-cartao-titulo h2 {
+  margin: 0 0 0.25rem;
+  font-family: var(--sans);
+  font-size: 1.25rem;
+}
+
+.conta-cartao-titulo p,
+.conta-campo p,
+.conta-dica-senha {
+  margin: 0;
+  color: #aaa;
+  font-size: 0.88rem;
+}
+
+.conta-campo label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.conta-formularios input {
+  min-height: 48px;
+  background: #0f0f0f;
+  border-radius: 6px;
+}
+
+.conta-formularios .btn {
+  justify-self: start;
+  min-width: 170px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.conta-formularios .btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.conta-mensagem {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  color: var(--sol);
+  background: var(--card);
+  border-left: 3px solid var(--sol);
+  border-radius: 4px;
+}
+
+.conta-mensagem:empty {
+  display: none;
+}
+
+.conta-erro {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  color: #ffb3a7;
+  background: #241717;
+  border-left: 3px solid #b75a4c;
+  border-radius: 4px;
 }
 
 label {

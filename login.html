@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acesso | ESMIV</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="img/logo.png" type="image/png">
+</head>
+
+<body class="admin-login-mode">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <main id="conteudo">
+    <section>
+      <div class="wrap">
+        <div id="admin-login">
+          <div class="admin-login-card">
+            <div class="admin-login-formulario">
+              <a class="admin-login-marca" href="index.html">
+                <img src="img/logo.png" alt="ESMIV">
+                <span>Área de acesso</span>
+              </a>
+              <div class="admin-login-intro">
+                <p class="admin-login-etiqueta">ESMIV</p>
+                <h1>Bem-vindo</h1>
+                <p>Entre para continuar para o site ou para a área administrativa.</p>
+              </div>
+
+              <div class="auth-abas" role="group" aria-label="Tipo de acesso">
+                <button class="auth-aba ativa" id="auth-aba-entrar" type="button" aria-pressed="true">
+                  Entrar
+                </button>
+                <button class="auth-aba" id="auth-aba-cadastro" type="button" aria-pressed="false">
+                  Criar conta
+                </button>
+              </div>
+
+              <p class="aviso auth-erro" id="auth-erro" role="alert" hidden></p>
+
+              <form id="auth-form-entrar" autocomplete="off">
+                <div>
+                  <label for="auth-identificador">E-mail ou usuário administrador</label>
+                  <input id="auth-identificador" name="username" type="text" autocomplete="off" required>
+                </div>
+                <div>
+                  <label for="auth-senha-entrar">Senha</label>
+                  <input id="auth-senha-entrar" name="password" type="password" autocomplete="off" required>
+                </div>
+                <button class="btn" id="auth-entrar" type="submit">Entrar</button>
+              </form>
+
+              <form id="auth-form-cadastro" autocomplete="off" hidden>
+                <div>
+                  <label for="auth-nome">Nome</label>
+                  <input id="auth-nome" name="name" type="text" autocomplete="off" minlength="2" maxlength="100"
+                    required>
+                </div>
+                <div>
+                  <label for="auth-email">E-mail</label>
+                  <input id="auth-email" name="email" type="email" autocomplete="off" maxlength="254" required>
+                </div>
+                <div>
+                  <label for="auth-senha-cadastro">Senha (mínimo de 8 caracteres)</label>
+                  <input id="auth-senha-cadastro" name="password" type="password" autocomplete="off" minlength="8"
+                    maxlength="128" required>
+                </div>
+                <button class="btn" id="auth-cadastrar" type="submit">Criar conta</button>
+              </form>
+
+              <p class="admin-login-nota">Contas de usuário acessam o site. O acesso administrativo é configurado no servidor.</p>
+            </div>
+
+            <aside class="admin-login-destaque" aria-label="Área de acesso da ESMIV">
+              <div class="admin-login-destaque-texto">
+                <p class="admin-login-etiqueta">ESMIV</p>
+                <h2>Um espaço para cada etapa da sua jornada.</h2>
+                <p>Conheça a escola, acompanhe as informações e participe.</p>
+              </div>
+              <img class="admin-login-ilustracao" src="img/logo.png" alt="Logotipo da ESMIV">
+              <div class="admin-login-destaque-rodape">
+                <span>ESMIV</span>
+                <a href="index.html">Conhecer o site</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/dados.js" defer></script>
+  <script src="js/login.js" defer></script>
+</body>
+
+</html>

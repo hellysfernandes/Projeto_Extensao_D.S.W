@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inscrições | ESMIV</title>
+  <title>Administração | ESMIV</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -28,64 +28,92 @@
   <main id="conteudo">
     <section>
       <div class="wrap">
-        <h1>Inscrições</h1>
-        <div class="admin-controles">
-          <form class="admin-busca" id="admin-form-busca" role="search">
-            <label for="admin-busca">Buscar por nome ou cidade</label>
-            <div>
-              <input id="admin-busca" name="busca" type="search">
-              <button class="btn" type="submit">Buscar</button>
-            </div>
-          </form>
-          <p class="admin-total">Total: <strong id="admin-total">0</strong></p>
-        </div>
-
-        <section class="admin-dashboard" aria-labelledby="admin-dashboard-titulo">
-          <h2 id="admin-dashboard-titulo">Distribuição das inscrições</h2>
-          <div class="admin-graficos">
-            <article class="admin-grafico">
-              <h3>Forma de pagamento</h3>
-              <div class="admin-grafico-conteudo" id="admin-grafico-pagamento"></div>
-            </article>
-            <article class="admin-grafico">
-              <h3>Gênero</h3>
-              <div class="admin-grafico-conteudo" id="admin-grafico-genero"></div>
-            </article>
-            <article class="admin-grafico">
-              <h3>Estado civil</h3>
-              <div class="admin-grafico-conteudo" id="admin-grafico-estado-civil"></div>
-            </article>
-            <article class="admin-grafico">
-              <h3>Participou antes</h3>
-              <div class="admin-grafico-conteudo" id="admin-grafico-participou-antes"></div>
-            </article>
+        <div id="admin-painel" hidden>
+          <div class="admin-cabecalho">
+            <h1>Administração</h1>
+            <button class="btn sec" id="admin-sair" type="button">Sair</button>
           </div>
-        </section>
 
-        <p id="admin-mensagem" role="status" aria-live="polite"></p>
-        <p class="aviso" id="admin-erro" role="alert" hidden></p>
+          <section class="admin-contas" aria-labelledby="admin-contas-titulo">
+            <h2 id="admin-contas-titulo">Contas de usuários</h2>
+            <p id="admin-usuarios-mensagem" role="status" aria-live="polite"></p>
+            <p class="aviso" id="admin-usuarios-erro" role="alert" hidden></p>
+            <div class="admin-tabela-wrap" tabindex="0" aria-label="Tabela de contas de usuários">
+              <table class="admin-tabela">
+                <caption>Contas cadastradas no site</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">E-mail</th>
+                    <th scope="col">Criada em</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-corpo-usuarios"></tbody>
+              </table>
+            </div>
+          </section>
 
-        <div class="admin-tabela-wrap" tabindex="0" aria-label="Tabela de inscrições">
-          <table class="admin-tabela">
-            <caption>Inscrições cadastradas</caption>
-            <thead>
-              <tr>
-                <th scope="col">Nome</th>
-                <th scope="col">Cidade</th>
-                <th scope="col">E-mail</th>
-                <th scope="col">Data</th>
-                <th scope="col">Ações</th>
-              </tr>
-            </thead>
-            <tbody id="admin-corpo-tabela"></tbody>
-          </table>
+          <section aria-labelledby="admin-inscricoes-titulo">
+            <h2 id="admin-inscricoes-titulo">Inscrições</h2>
+            <div class="admin-controles">
+              <form class="admin-busca" id="admin-form-busca" role="search">
+                <label for="admin-busca">Buscar por nome ou cidade</label>
+                <div>
+                  <input id="admin-busca" name="busca" type="search">
+                  <button class="btn" type="submit">Buscar</button>
+                </div>
+              </form>
+              <p class="admin-total">Total: <strong id="admin-total">0</strong></p>
+            </div>
+
+            <section class="admin-dashboard" aria-labelledby="admin-dashboard-titulo">
+              <h3 id="admin-dashboard-titulo">Distribuição das inscrições</h3>
+              <div class="admin-graficos">
+                <article class="admin-grafico">
+                  <h4>Forma de pagamento</h4>
+                  <div class="admin-grafico-conteudo" id="admin-grafico-pagamento"></div>
+                </article>
+                <article class="admin-grafico">
+                  <h4>Gênero</h4>
+                  <div class="admin-grafico-conteudo" id="admin-grafico-genero"></div>
+                </article>
+                <article class="admin-grafico">
+                  <h4>Estado civil</h4>
+                  <div class="admin-grafico-conteudo" id="admin-grafico-estado-civil"></div>
+                </article>
+                <article class="admin-grafico">
+                  <h4>Participou antes</h4>
+                  <div class="admin-grafico-conteudo" id="admin-grafico-participou-antes"></div>
+                </article>
+              </div>
+            </section>
+
+            <p id="admin-mensagem" role="status" aria-live="polite"></p>
+            <p class="aviso" id="admin-erro" role="alert" hidden></p>
+
+            <div class="admin-tabela-wrap" tabindex="0" aria-label="Tabela de inscrições">
+              <table class="admin-tabela">
+                <caption>Inscrições cadastradas</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Cidade</th>
+                    <th scope="col">E-mail</th>
+                    <th scope="col">Data</th>
+                    <th scope="col">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-corpo-tabela"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <dialog id="admin-dialogo" aria-labelledby="admin-titulo-detalhes">
+            <h2 id="admin-titulo-detalhes">Detalhes</h2>
+            <dl id="admin-detalhes"></dl>
+            <button class="btn sec" id="admin-fechar-detalhes" type="button">Fechar</button>
+          </dialog>
         </div>
-
-        <dialog id="admin-dialogo" aria-labelledby="admin-titulo-detalhes">
-          <h2 id="admin-titulo-detalhes">Detalhes</h2>
-          <dl id="admin-detalhes"></dl>
-          <button class="btn sec" id="admin-fechar-detalhes" type="button">Fechar</button>
-        </dialog>
       </div>
     </section>
   </main>
