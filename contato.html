@@ -33,7 +33,11 @@
       <div class="wrap">
         <h1>Contato</h1>
         <p>Tire dúvidas ou demonstre interesse na ESMIV Imersão 2027.</p>
-        E-mail: <a href="mailto:esmiv.oficial@gmail.com">esmiv.oficial@gmail.com</a></p>
+        <ul class="canais" aria-label="Canais de contato">
+          <li><a class="canal" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a class="canal" href="mailto:esmiv.oficial@gmail.com">E-mail: esmiv.oficial@gmail.com</a></li>
+          <li><a class="canal" href="https://instagram.com/esmiv_oficial" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
       </div>
     </section>
 
@@ -57,6 +61,11 @@
           </div>
           <div><label for="msg">Mensagem</label><textarea id="msg" name="msg" rows="5" required></textarea><p class="erro" id="erro-msg"></p></div>
           <button class="btn" type="submit">Enviar mensagem</button>
+          <div class="confirmacao" id="confirmacao" role="status" tabindex="-1" hidden>
+            <p><strong>Falta só um passo.</strong> Abrimos o WhatsApp com a sua mensagem pronta. Para ela chegar à ESMIV,
+              toque em <strong>Enviar</strong> lá no WhatsApp.</p>
+            <p>Não abriu? <a id="link-confirmacao" href="https://wa.me/" target="_blank" rel="noopener">Abrir o WhatsApp</a>.</p>
+          </div>
         </form>
       </div>
     </section>
