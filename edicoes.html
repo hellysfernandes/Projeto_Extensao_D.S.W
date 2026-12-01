@@ -19,15 +19,21 @@
     <div class="wrap">
       <a class="marca" href="index.html"><img src="img/logo.png" alt="ESMIV - Escola Missionária para Vocacionados"
           height="76"></a>
-      <nav aria-label="Menu principal">
+      <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false"
+        data-menu-toggle>
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span></span>
+        Menu
+      </button>
+      <nav id="menu-principal" aria-label="Menu principal">
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="sobre.html">Sobre nós</a></li>
           <li><a href="edicoes.html" aria-current="page">Edições</a></li>
           <li><a href="contato.html">Contato</a></li>
           <li><a id="site-acesso" href="/">Entrar</a></li>
-          <li><a id="site-conta" class="site-conta-indicador" href="/conta.html" aria-label="Abrir minha conta"
-              title="Minha conta" hidden><span aria-hidden="true"></span></a></li>
+          <li><a id="site-conta" class="site-conta-indicador" href="/conta.html" aria-label="Meu Perfil"
+              title="Minha conta" hidden><span class="site-conta-ponto" aria-hidden="true"></span><span
+                class="site-conta-mobile-label">Meu Perfil</span></a></li>
           <li><a id="site-sair" href="/" hidden>Sair</a></li>
           <li><span id="site-conta-mensagem" role="status" aria-live="polite"></span></li>
         </ul>
