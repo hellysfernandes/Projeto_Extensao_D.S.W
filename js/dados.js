@@ -1,86 +1,85 @@
-const CHAVE_INSCRICOES = "esmiv.inscricoes";
+const URL_INSCRICOES = "/api/inscricoes";
 
-function lerInscricoesArmazenadas() {
-  let conteudo;
-
+async function requisitarJson(url, opcoes, contexto) {
+  let resposta;
   try {
-    conteudo = window.localStorage.getItem(CHAVE_INSCRICOES);
-  } catch (erro) {
-    throw new Error("Não foi possível ler as inscrições do armazenamento do navegador.");
+    resposta = await fetch(url, opcoes);
+  } catch (falha) {
+    throw new Error(`${contexto}: não foi possível conectar ao servidor de inscrições. ${falha.message}`);
   }
 
-  if (conteudo === null) {
-    return [];
-  }
-
-  let inscricoes;
+  let resultado;
   try {
-    inscricoes = JSON.parse(conteudo);
-  } catch (erro) {
-    throw new Error("Os dados salvos das inscrições não contêm um JSON válido.");
+    resultado = await resposta.json();
+  } catch (falha) {
+    const mensagem = resposta.ok
+      ? "o servidor retornou uma resposta inválida."
+      : `o servidor respondeu com erro ${resposta.status}.`;
+    const erro = new Error(`${contexto}: ${mensagem}`);
+    erro.status = resposta.status;
+    throw erro;
   }
+
+  if (!resposta.ok) {
+    const detalhe = resultado && typeof resultado.erro === "string"
+      ? resultado.erro
+      : `erro ${resposta.status}.`;
+    const erro = new Error(`${contexto}: ${detalhe}`);
+    erro.status = resposta.status;
+    throw erro;
+  }
+
+  return resultado;
+}
+
+async function listarInscricoes() {
+  const inscricoes = await requisitarJson(URL_INSCRICOES, {}, "Não foi possível listar as inscrições");
 
   if (!Array.isArray(inscricoes)) {
-    throw new Error("Os dados salvos das inscrições precisam ser um array JSON.");
+    throw new Error("O servidor retornou uma lista de inscrições inválida.");
   }
 
   return inscricoes;
 }
 
-function gravarInscricoes(inscricoes) {
-  let conteudo;
-  try {
-    conteudo = JSON.stringify(inscricoes);
-  } catch (erro) {
-    throw new Error("Não foi possível converter as inscrições para JSON.");
-  }
-
-  try {
-    window.localStorage.setItem(CHAVE_INSCRICOES, conteudo);
-  } catch (erro) {
-    throw new Error("Não foi possível gravar as inscrições no armazenamento do navegador.");
-  }
-}
-
-function listarInscricoes() {
-  return lerInscricoesArmazenadas().map((inscricao) => ({ ...inscricao }));
-}
-
-function salvarInscricao(dados) {
+async function salvarInscricao(dados) {
   if (dados === null || typeof dados !== "object" || Array.isArray(dados)) {
     throw new TypeError("Os dados da inscrição devem ser um objeto válido.");
   }
 
-  const inscricoes = lerInscricoesArmazenadas();
-  const baseId = `inscricao-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const idsExistentes = new Set(inscricoes.map((inscricao) => inscricao && inscricao.id));
-  let id = baseId;
-  let sufixo = 1;
-
-  while (idsExistentes.has(id)) {
-    id = `${baseId}-${sufixo}`;
-    sufixo += 1;
+  let corpo;
+  try {
+    corpo = JSON.stringify(dados);
+  } catch (falha) {
+    throw new Error(`Não foi possível preparar os dados da inscrição. ${falha.message}`);
   }
 
-  const registro = {
-    ...dados,
-    id,
-    criadoEm: new Date().toISOString()
-  };
+  if (typeof corpo !== "string") {
+    throw new Error("Não foi possível preparar os dados da inscrição para envio.");
+  }
 
-  gravarInscricoes([...inscricoes, registro]);
-  return { ...registro };
+  return requisitarJson(URL_INSCRICOES, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: corpo
+  }, "Não foi possível salvar a inscrição");
 }
 
-function removerInscricao(id) {
-  const inscricoes = lerInscricoesArmazenadas();
-  const indice = inscricoes.findIndex((inscricao) => inscricao && inscricao.id === id);
+async function removerInscricao(id) {
+  try {
+    await requisitarJson(
+      `${URL_INSCRICOES}/${encodeURIComponent(id)}`,
+      { method: "DELETE" },
+      "Não foi possível excluir a inscrição"
+    );
+    return true;
+  } catch (falha) {
+    if (falha.status === 404) {
+      return false;
+    }
 
-  if (indice === -1) {
-    return false;
+    throw falha;
   }
-
-  inscricoes.splice(indice, 1);
-  gravarInscricoes(inscricoes);
-  return true;
 }
