@@ -45,7 +45,7 @@ Para a primeira versão, definimos estas funcionalidades:
 
 O que ainda falta nesta versão:
 - O formulário de contato valida os campos, mas ainda não envia mensagens.
-- Os botões de inscrição abrem o Jotform externo, que não está integrado ao painel. Ainda não implementamos os modais próprios de inscrição.
+- Os botões atuais abrem o Jotform externo, que não envia respostas ao painel. O modal previsto na SCRUM-29 está em desenvolvimento pelo Willyam; `js/inscricao.js` não existe nesta cópia, então o estado do arquivo fica a confirmar.
 - Textos e dados das edições precisam ser confirmados com a direção.
 
 ## 5. Estrutura de páginas e fluxo de navegação
@@ -57,6 +57,8 @@ index.html  ->  sobre.html
             ->  edicoes.html
             ->  contato.html
 ```
+
+O endereço `/` abre `login.html`. `index.html` e as outras páginas públicas não exigem login. `conta.html` exige uma sessão de usuário e `admin.html`, uma sessão administrativa.
 
 ## 6. Arquivos principais
 
@@ -86,14 +88,14 @@ Na pasta do projeto, inicie o servidor:
 
 node server.js
 
-Abra `http://127.0.0.1:3000/`. A página inicial permite entrar ou criar uma conta. Usuários seguem para o site; a conta administrativa vai para `admin.html`.
+Abra `http://127.0.0.1:3000/`. A tela permite entrar ou criar uma conta. Usuários seguem para `index.html`; administradores seguem para `admin.html`.
 
-As contas comuns ficam em `data/usuarios.json`, e as inscrições recebidas pela API, em `data/inscricoes.json`. As senhas das contas comuns são armazenadas como hashes. A pasta `data/` é ignorada pelo Git porque pode conter dados pessoais. Usuários podem alterar nome, e-mail e senha pela página aberta no indicador de conta.
+As contas de usuário ficam em `data/usuarios.json`; as senhas são processadas com `crypto.scrypt` e salt. As inscrições recebidas pela API ficam em `data/inscricoes.json`. As sessões duram 30 minutos e são gravadas em `data/sessoes.json`, arquivo criado pelo servidor quando necessário. Elas continuam válidas após reiniciar o servidor, até expirarem ou a pessoa sair. Esses arquivos ficam na pasta `data/`, ignorada pelo Git. Usuários podem alterar nome, e-mail e senha na página aberta pelo indicador de conta.
 
 ## 8. Acesso administrativo
 
-Nesta cópia do projeto, o usuário e a senha do administrador já estão no arquivo `.env`. Não precisa configurar nada: inicie o servidor com `node server.js` e entre pela tela de acesso.
+O servidor lê `ADMIN_USUARIO` e `ADMIN_SENHA` do arquivo `.env`. Se `ADMIN_USUARIO` não estiver definido, usa `admin`; sem `ADMIN_SENHA`, o login administrativo é recusado. O [`.env.example`](.env.example) contém `ADMIN_USUARIO=admin` e `ADMIN_SENHA=defina-uma-senha-forte` como valores de exemplo. Não coloque a senha real no README nem envie o `.env` ao Git.
 
-As sessões duram 30 minutos e ficam salvas em `data/sessoes.json`, então continuam válidas se o servidor for reiniciado nesse período. Ao sair, a sessão é removida.
+Ao sair, a sessão é removida. O arquivo `.env` também é ignorado pelo Git.
 
 Para ver o fluxo completo de acesso, conta, inscrições, painel administrativo e API, consulte [Funcionamento do sistema](docs/funcionamento-do-sistema.md).
