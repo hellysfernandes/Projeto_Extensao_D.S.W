@@ -9,24 +9,31 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/faq.css">
+  <link rel="stylesheet" href="css/inscricao.css">
   <link rel="icon" href="img/logo.png" type="image/png">
 </head>
 
 <body>
-
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="wrap">
       <a class="marca" href="index.html"><img src="img/logo.png" alt="ESMIV - Escola Missionária para Vocacionados"
           height="76"></a>
-      <nav aria-label="Menu principal">
+      <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false"
+        data-menu-toggle>
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span></span>
+        Menu
+      </button>
+      <nav id="menu-principal" aria-label="Menu principal">
         <ul>
           <li><a href="index.html" aria-current="page">Início</a></li>
           <li><a href="sobre.html">Sobre nós</a></li>
           <li><a href="edicoes.html">Edições</a></li>
           <li><a href="contato.html">Contato</a></li>
           <li><a id="site-acesso" href="/">Entrar</a></li>
-          <li><a id="site-conta" class="site-conta-indicador" href="/conta.html" aria-label="Abrir minha conta"
-              title="Minha conta" hidden><span aria-hidden="true"></span></a></li>
+          <li><a id="site-conta" class="site-conta-indicador" href="/conta.html" aria-label="Meu Perfil"
+              title="Minha conta" hidden><span class="site-conta-ponto" aria-hidden="true"></span><span
+                class="site-conta-mobile-label">Meu Perfil</span></a></li>
           <li><a id="site-sair" href="/" hidden>Sair</a></li>
           <li><span id="site-conta-mensagem" role="status" aria-live="polite"></span></li>
         </ul>
@@ -57,8 +64,8 @@
         </div>
         <p>Não será apenas uma imersão. Será um chamado! Três dias de aprendizado, oração, comunhão e experiências
           missionárias em Paraipaba-CE. R$ 75,00 com kit, alimentação, alojamento e translado.</p>
-        <a class="btn" href="https://form.jotform.com/esmivbr/imersao" target="_blank" rel="noopener">Inscreva-se
-          aqui</a>
+        <button type="button" class="btn" data-abrir-inscricao>Inscreva-se aqui</button>
+        <a class="btn sec" href="https://form.jotform.com/esmivbr/imersao" target="_blank" rel="noopener">Inscrever pelo Jotform</a>
         <a class="btn sec" href="edicoes.html">Saiba mais</a>
       </div>
     </section>
@@ -120,19 +127,51 @@
         </div>
       </div>
     </section>
+
+    <section class="faq">
+      <div class="wrap">
+        <h2>Perguntas Frequentes (FAQ)</h2>
+        <div class="caixafaq">
+          <details class="faq-item">
+            <summary>Qual é a idade mínima para participar?</summary>
+            <p>A ESMIV recebe jovens e adultos a partir de 13 anos.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Onde será realizada a próxima edição?</summary>
+            <p>A Imersão 2027 será realizada em Paraipaba, Ceará.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Onde fazer a Inscrição para a próxima edição?</summary>
+            <p>A inscrição na Imersão 2027 poderá ser realizada clicando <a href="https://form.jotform.com/esmivbr/imersao">aqui</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quando acontece a Imersão 2027?</summary>
+            <p>A edição está prevista para os dias 8 a 10 de janeiro de 2027.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Qual é o valor da inscrição?</summary>
+            <p>A inscrição custa R$ 75,00.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O que está incluso na inscrição?</summary>
+            <p>O valor inclui kit, alimentação, alojamento e translado.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="rodape">
     <div class="wrap">
       <p><strong>ESMIV - Escola Missionária para Vocacionados</strong><br>Refletindo Cristo em nossa geração</p>
       <p>E-mail: <a href="mailto:esmiv.oficial@gmail.com">esmiv.oficial@gmail.com</a> |
-        <a href="https://instagram.com/esmiv_oficial">Instagram</a> |
+        <a href="https://instagram.com/esmivoficial">Instagram</a>
       </p>
     </div>
   </footer>
   <script src="js/main.js" defer></script>
   <script src="js/menu.js" defer></script>
-  <script src="js/faq.js" defer></script>
   <script src="js/dados.js" defer></script>
+  <script src="js/inscricao.js" defer></script>
   <script src="js/contador.js"></script>
   <script src="js/site-auth.js" defer></script>
 </body>

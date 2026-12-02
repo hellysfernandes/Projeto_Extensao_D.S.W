@@ -13,20 +13,26 @@
 </head>
 
 <body>
-  
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="wrap">
       <a class="marca" href="index.html"><img src="img/logo.png" alt="ESMIV - Escola Missionária para Vocacionados"
           height="76"></a>
-      <nav aria-label="Menu principal">
+      <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false"
+        data-menu-toggle>
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span></span>
+        Menu
+      </button>
+      <nav id="menu-principal" aria-label="Menu principal">
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="sobre.html">Sobre nós</a></li>
           <li><a href="edicoes.html">Edições</a></li>
           <li><a href="contato.html" aria-current="page">Contato</a></li>
           <li><a id="site-acesso" href="/">Entrar</a></li>
-          <li><a id="site-conta" class="site-conta-indicador" href="/conta.html" aria-label="Abrir minha conta"
-              title="Minha conta" hidden><span aria-hidden="true"></span></a></li>
+          <li><a id="site-conta" class="site-conta-indicador" href="/conta.html" aria-label="Meu Perfil"
+              title="Minha conta" hidden><span class="site-conta-ponto" aria-hidden="true"></span><span
+                class="site-conta-mobile-label">Meu Perfil</span></a></li>
           <li><a id="site-sair" href="/" hidden>Sair</a></li>
           <li><span id="site-conta-mensagem" role="status" aria-live="polite"></span></li>
         </ul>
@@ -50,12 +56,22 @@
       <div class="wrap">
         <h2>Fale com a gente</h2>
         <form id="form-contato" action="#" method="post" novalidate>
-          <div><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" required
-              autocomplete="name"><p class="erro" id="erro-nome"></p></div>
-          <div><label for="email">E-mail</label><input id="email" name="email" type="email" required
-              autocomplete="email"><p class="erro" id="erro-email"></p></div>
-          <div><label for="tel">WhatsApp (opcional)</label><input id="tel" name="tel" type="tel" autocomplete="tel"
-              inputmode="tel" placeholder="(88) 99999-9999"><p class="erro" id="erro-tel"></p></div>
+          <div>
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" required autocomplete="name">
+            <p class="erro" id="erro-nome"></p>
+          </div>
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+            <p class="erro" id="erro-email"></p>
+          </div>
+          <div>
+            <label for="tel">WhatsApp (opcional)</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"
+              placeholder="(88) 99999-9999">
+            <p class="erro" id="erro-tel"></p>
+          </div>
           <div><label for="assunto">Assunto</label>
             <select id="assunto" name="assunto">
               <option>Quero me inscrever</option>
@@ -64,7 +80,11 @@
               <option>Outro assunto</option>
             </select>
           </div>
-          <div><label for="msg">Mensagem</label><textarea id="msg" name="msg" rows="5" required></textarea><p class="erro" id="erro-msg"></p></div>
+          <div>
+            <label for="msg">Mensagem</label>
+            <textarea id="msg" name="msg" rows="5" required></textarea>
+            <p class="erro" id="erro-msg"></p>
+          </div>
           <button class="btn" type="submit">Enviar mensagem</button>
           <div class="confirmacao" id="confirmacao" role="status" tabindex="-1" hidden>
             <p><strong>Falta só um passo.</strong> Abrimos o WhatsApp com a sua mensagem pronta. Para ela chegar à ESMIV,
@@ -79,8 +99,7 @@
     <div class="wrap">
       <p><strong>ESMIV - Escola Missionária para Vocacionados</strong><br>Refletindo Cristo em nossa geração</p>
       <p>E-mail: <a href="mailto:esmiv.oficial@gmail.com">esmiv.oficial@gmail.com</a> |
-        <a href="https://instagram.com/esmiv_oficial">Instagram</a> |
-
+        <a href="https://instagram.com/esmivoficial">Instagram</a>
       </p>
     </div>
   </footer>

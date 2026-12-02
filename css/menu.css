@@ -1,0 +1,88 @@
+.topo .menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  color: #fff;
+  font: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.topo .menu-toggle:focus-visible {
+  outline: 3px solid var(--sol);
+  outline-offset: 3px;
+}
+
+.menu-toggle-icon,
+.menu-toggle-icon::before,
+.menu-toggle-icon::after {
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.menu-toggle-icon {
+  position: relative;
+}
+
+.menu-toggle-icon::before,
+.menu-toggle-icon::after {
+  position: absolute;
+  left: 0;
+  content: "";
+}
+
+.menu-toggle-icon::before {
+  top: -0.35rem;
+}
+
+.menu-toggle-icon::after {
+  top: 0.35rem;
+}
+
+@media (max-width: 600px) {
+  .topo .wrap {
+    align-items: center;
+  }
+
+  .topo .menu-toggle[data-menu-initialized] {
+    display: inline-flex;
+  }
+
+  .topo nav {
+    flex-basis: 100%;
+  }
+
+  .topo nav[data-menu-fechado] {
+    display: none;
+  }
+
+  .topo nav ul {
+    flex-direction: column;
+  }
+
+  .topo nav a.site-conta-indicador {
+    width: auto;
+    height: auto;
+    justify-content: flex-start;
+    padding: 0.5rem 0.9rem;
+    border-radius: 4px;
+  }
+
+  .topo nav a.site-conta-indicador:hover {
+    color: #000;
+    background: var(--sol);
+  }
+
+  .site-conta-indicador .site-conta-ponto {
+    display: none;
+  }
+
+  .site-conta-mobile-label {
+    display: inline;
+  }
+}

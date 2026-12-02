@@ -1,0 +1,358 @@
+/* Modal de inscrição em etapas (js/inscricao.js) */
+
+body.insc-aberto {
+  overflow: hidden;
+}
+
+/* O botão que abre o modal usa o mesmo visual dos links .btn */
+button.btn {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.insc-dialogo {
+  width: min(94vw, 680px);
+  max-height: min(92dvh, 860px);
+  padding: 0;
+  overflow: hidden;
+  color: var(--texto);
+  background: var(--papel);
+  border: 1px solid var(--sol);
+  border-radius: 8px;
+}
+
+.insc-dialogo[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.insc-dialogo::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+/* hidden precisa ganhar das regras de display abaixo */
+.insc-dialogo [hidden] {
+  display: none !important;
+}
+
+.insc-cabecalho {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.insc-cabecalho h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+}
+
+.insc-fechar {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  color: var(--texto);
+  font-size: 1.6rem;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.insc-fechar:hover {
+  color: #000;
+  background: var(--sol);
+  border-color: var(--sol);
+}
+
+/* O form global é uma grade com largura máxima; aqui ele é a coluna do modal */
+.insc-form,
+.insc-sucesso {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  max-width: none;
+}
+
+.insc-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+}
+
+.insc-progresso {
+  margin: 0 0 0.5rem;
+  color: #bdbdbd;
+  font-size: 0.95rem;
+}
+
+.insc-barra {
+  height: 6px;
+  margin-bottom: 1.25rem;
+  background: var(--borda);
+  border-radius: 3px;
+}
+
+.insc-barra-preenchida {
+  height: 100%;
+  background: var(--sol);
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+
+.insc-etapa {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.insc-titulo-etapa {
+  margin: 0;
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
+}
+
+.insc-titulo-etapa:focus {
+  outline: none;
+}
+
+.insc-sub {
+  margin: 0.5rem 0 0;
+  padding-top: 0.75rem;
+  color: var(--sol);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  border-top: 1px solid var(--borda);
+}
+
+.insc-campo {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.insc-opcional {
+  color: #a8a8a8;
+  font-weight: 400;
+}
+
+.insc-ajuda {
+  margin: 0;
+  color: #a8a8a8;
+  font-size: 0.92rem;
+}
+
+.insc-grupo {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.insc-grupo legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  color: #fff;
+  font-weight: 700;
+}
+
+.insc-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-weight: 400;
+  color: var(--texto);
+}
+
+.insc-check input {
+  flex: 0 0 auto;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--sol);
+}
+
+.insc-info {
+  padding: 0.75rem 1.1rem;
+  background: var(--card);
+  border-left: 6px solid var(--sol);
+}
+
+.insc-info p {
+  margin: 0.4rem 0;
+}
+
+.insc-info-titulo {
+  color: var(--sol);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.insc-info ul {
+  margin: 0.4rem 0;
+  padding-left: 1.25rem;
+}
+
+/* Erros: texto em vermelho claro, com borda como reforço */
+.insc-erro {
+  margin: 0;
+  color: #ff8a80;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.insc-erro:empty {
+  display: none;
+}
+
+.insc-dialogo [aria-invalid="true"]:not(fieldset) {
+  border-color: #ff8a80;
+}
+
+.insc-dialogo fieldset[aria-invalid="true"] {
+  padding-left: 0.75rem;
+  border-left: 4px solid #ff8a80;
+}
+
+/* Foco: a própria borda fica amarela, sem o anel externo global */
+.insc-dialogo input:not([type="checkbox"]):focus-visible,
+.insc-dialogo select:focus-visible,
+.insc-dialogo textarea:focus-visible {
+  outline: none;
+  border-color: var(--sol);
+}
+
+.insc-dialogo textarea {
+  resize: vertical;
+}
+
+.insc-rodape {
+  flex: 0 0 auto;
+  padding: 0.9rem 1.25rem;
+  background: var(--papel);
+  border-top: 1px solid var(--borda);
+}
+
+.insc-erro-geral {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.9rem;
+  color: #ffb4ab;
+  font-weight: 600;
+  background: #2a1210;
+  border: 1px solid #ff8a80;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.insc-erro-geral:focus {
+  outline: none;
+}
+
+.insc-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.insc-botoes .btn.sec {
+  margin: 0;
+}
+
+/* Celular: o modal ocupa a tela toda e os toques ficam confortáveis */
+@media (max-width: 600px) {
+  .insc-dialogo {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .insc-dialogo input:not([type="checkbox"]),
+  .insc-dialogo select,
+  .insc-dialogo .btn {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  .insc-botoes .btn {
+    flex: 1 1 0;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insc-barra-preenchida {
+    transition: none;
+  }
+}
+
+/* Calendário personalizado ESMIV */
+.insc-calendario { position: relative; width: 100%; }
+.insc-calendario > input[type="date"] {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.insc-data-botao {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 46px;
+  padding: .75rem .85rem; color: #d8d8d8; text-align: left; font: inherit;
+  background: #0b0b0b; border: 1px solid #555; border-radius: 4px; cursor: pointer;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.insc-data-botao::after { content: ""; width: 19px; height: 19px; flex: 0 0 19px;
+  background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5bd18' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='3'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E"); }
+.insc-data-botao.tem-data { color: #fff; }
+.insc-data-botao:hover, .insc-data-botao[aria-expanded="true"] { border-color: var(--sol); background: #111; box-shadow: 0 0 0 2px rgb(232 185 49 / 12%); }
+.insc-data-botao:focus-visible, .insc-cal-nav:focus-visible, .insc-cal-mes:focus-visible, .insc-cal-opcao:focus-visible, .insc-cal-dia:focus-visible { outline: 2px solid var(--sol); outline-offset: 2px; }
+.insc-calendario-popup {
+  position: absolute; z-index: 30; top: calc(100% + 9px); left: 0; width: min(310px, 100%);
+  padding: 15px; color: #f5f5f5; background: #171717; border: 1px solid #55430b;
+  border-radius: 13px; box-shadow: 0 16px 42px rgb(0 0 0 / 55%); animation: insc-cal-entrada .16s ease-out;
+}
+.insc-calendario-popup[hidden] { display: none; }
+@keyframes insc-cal-entrada { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.insc-cal-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+.insc-cal-mes { flex: 1; padding: 7px 5px; color: #f5bd18; text-align: center; text-transform: capitalize; font: inherit; font-size: 1rem; font-weight: 800; background: transparent; border: 0; border-radius: 7px; cursor: pointer; }
+.insc-cal-mes:hover { background: #292929; }
+.insc-cal-nav { display: grid; width: 32px; height: 32px; place-items: center; color: #f5bd18; font-size: 1.6rem; line-height: 1; background: #252525; border: 1px solid #373737; border-radius: 8px; cursor: pointer; }
+.insc-cal-nav:hover:not(:disabled) { color: #111; background: var(--sol); }
+.insc-cal-nav:disabled { opacity: .25; cursor: not-allowed; }
+.insc-cal-semana, .insc-cal-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+.insc-cal-semana { margin-bottom: 7px; color: #999; font-size: .75rem; font-weight: 700; }
+.insc-cal-semana span { padding: 4px 0; }
+.insc-cal-dia { aspect-ratio: 1; min-width: 0; padding: 0; color: #eee; font: inherit; font-size: .82rem; background: #292929; border: 1px solid transparent; border-radius: 9px; cursor: pointer; transition: .15s; }
+.insc-cal-dia:hover:not(:disabled) { color: #111; background: #f5bd18; transform: none; font-size: .82rem; }
+.insc-cal-dia.hoje { border-color: #f5bd18; }
+.insc-cal-dia.selecionado { color: #111; font-weight: 800; background: #f5bd18; box-shadow: 0 0 0 2px rgb(245 189 24 / 22%); }
+.insc-cal-dia:disabled { color: #555; background: #202020; cursor: not-allowed; }
+ .insc-cal-vazio { aspect-ratio: 1; }
+.insc-cal-opcoes { display: grid; gap: 7px; max-height: 245px; overflow-y: auto; padding: 2px 3px 4px 0; }
+.insc-cal-opcoes.anos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.insc-cal-opcoes.meses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.insc-cal-opcao { min-height: 38px; padding: 7px 4px; color: #eee; font: inherit; font-size: .84rem; font-weight: 700; background: #292929; border: 1px solid #383838; border-radius: 8px; cursor: pointer; transition: .15s; }
+.insc-cal-opcao:hover:not(:disabled), .insc-cal-opcao.ativo { color: #111; font-weight: 700; font-size: .84rem; transform: none; background: #f5bd18; border-color: #f5bd18; }
+.insc-cal-opcao:disabled { color: #555; background: #202020; cursor: not-allowed; }
+.insc-cal-opcoes::-webkit-scrollbar { width: 5px; }
+.insc-cal-opcoes::-webkit-scrollbar-thumb { background: #665114; border-radius: 8px; }
+
+@media (max-width: 600px) { .insc-calendario-popup { width: min(310px, calc(100vw - 48px)); } }
+
+.insc-calendario > input[aria-invalid="true"] + .insc-data-botao { border-color: #ff8a80; }

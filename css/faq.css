@@ -1,0 +1,43 @@
+.faq {
+  background: #0a0a0a;
+}
+
+.caixafaq {
+  border-top: 1px solid #2a2a2a;
+}
+
+.faq-item {
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 1rem 2.5rem 1rem 0;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  position: absolute;
+  right: 0.25rem;
+  color: var(--sol);
+  content: "+";
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 2.5rem 1rem 0;
+  color: #cfcfcf;
+}
