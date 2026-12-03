@@ -6,7 +6,7 @@ Projeto da disciplina Desenvolvimento de Software para Web, da Universidade Fede
 
 ## Equipe
 
-| Nome | Matrícula |
+| Nome | Matrícula | Cursos
 | --- | --- |
 | Kauã Tavares da Silva | 583039 | Redes de Computadores |
 | Hellys Fernandes Barbosa | 605863 | Sistemas de Informação |
