@@ -6,12 +6,12 @@ Projeto da disciplina Desenvolvimento de Software para Web, da Universidade Fede
 
 ## Equipe
 
-| Nome | Matrícula |
+| Nome | Matrícula | Cursos
 | --- | --- |
-| Kauã Tavares da Silva | 583039 |
-| Hellys Fernandes Barbosa | 605863 |
-| Willyam de Sousa Almeida | 580930 |
-| Gabriel Holanda Cunha | 604896 |
+| Kauã Tavares da Silva | 583039 | Redes de Computadores |
+| Hellys Fernandes Barbosa | 605863 | Sistemas de Informação |
+| Willyam de Sousa Almeida | 580930 | Redes de Computadores |
+| Gabriel Holanda Cunha | 604896 | Engenharia de Software |
 
 ## Funcionalidades
 
@@ -63,18 +63,24 @@ Contato oficial: esmiv.oficial@gmail.com e Instagram [@esmiv_oficial](https://in
 
 1. Clone o repositório e entre na pasta do projeto:
 
+   ```powershell
    git clone https://github.com/hellysfernandes/Projeto_Extensao_D.S.W.git
    cd Projeto_Extensao_D.S.W
+   ```
 
 2. Copie o arquivo de exemplo para criar `.env`:
 
+   ```powershell
    Copy-Item .env.example .env
+   ```
 
 3. Abra `.env` e defina `ADMIN_SENHA` com uma senha forte. O valor que vem no `.env.example` é apenas um exemplo. O usuário administrativo padrão é `admin`; se quiser, defina `ADMIN_USUARIO` no mesmo arquivo.
 
 4. Inicie o servidor na pasta do projeto:
 
+   ```powershell
    node server.js
+   ```
 
 5. Acesse [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
