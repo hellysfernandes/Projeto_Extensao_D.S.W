@@ -54,7 +54,10 @@
           </section>
 
           <section class="admin-inscricoes" aria-labelledby="admin-inscricoes-titulo">
-            <h2 id="admin-inscricoes-titulo">Inscrições</h2>
+            <div class="admin-inscricoes-cabecalho">
+              <h2 id="admin-inscricoes-titulo">Inscrições</h2>
+              <p class="admin-total"><strong id="admin-total">0</strong><span>no total</span></p>
+            </div>
             <div class="admin-controles">
               <form class="admin-busca" id="admin-form-busca" role="search">
                 <label for="admin-busca">Buscar por nome ou cidade</label>
@@ -63,17 +66,12 @@
                   <button class="btn" type="submit">Buscar</button>
                 </div>
               </form>
-              <p class="admin-total">Total: <strong id="admin-total">0</strong></p>
             </div>
 
             <p id="admin-mensagem" role="status" aria-live="polite"></p>
             <p class="aviso" id="admin-erro" role="alert" hidden></p>
 
-            <p class="admin-tabela-ajuda" id="admin-tabela-ajuda">
-              Em telas menores, deslize a tabela para ver todas as colunas.
-            </p>
-            <div class="admin-tabela-wrap" tabindex="0" aria-label="Tabela de inscrições"
-              aria-describedby="admin-tabela-ajuda">
+            <div class="admin-tabela-wrap" tabindex="0" aria-label="Tabela de inscrições">
               <table class="admin-tabela">
                 <caption>Inscrições cadastradas</caption>
                 <thead>

@@ -274,6 +274,17 @@ body.admin-pagina #conteudo > section {
   margin: 0;
 }
 
+.admin-inscricoes-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-inscricoes-cabecalho h2 {
+  margin-bottom: 0;
+}
+
 .admin-busca {
   flex: 1;
   max-width: 560px;
@@ -301,20 +312,17 @@ body.admin-pagina #conteudo > section {
 
 .admin-total {
   display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin: 0 0 0.75rem;
-  padding: 0.4rem 0.7rem;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0;
   color: #cfcfcf;
-  background: var(--card);
-  border: 1px solid var(--borda);
-  border-radius: 4px;
   white-space: nowrap;
 }
 
 .admin-total strong {
   color: var(--sol);
-  font-size: 1.1rem;
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 .admin-dashboard {
@@ -636,6 +644,12 @@ body.admin-pagina #conteudo > section {
     flex-direction: column;
   }
 
+  .admin-inscricoes-cabecalho {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
   .admin-graficos {
     grid-template-columns: 1fr;
   }
@@ -643,11 +657,6 @@ body.admin-pagina #conteudo > section {
   .admin-grafico-conteudo {
     align-items: flex-start;
   }
-
-  .admin-total {
-    margin-bottom: 0;
-  }
-
   #admin-dialogo {
     width: 96vw;
     max-height: 90vh;
